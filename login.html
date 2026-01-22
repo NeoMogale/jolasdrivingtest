@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Jolas Test Series</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="images/logo.jfif">
+</head>
+<body>
+    <div class="auth-container">
+       
+
+        <!-- Login Card -->
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="auth-logo">
+                    <img src="images/logo.jfif" alt="Jolas Driving School" class="auth-logo-img">
+                    <div class="auth-logo-text">
+                        <h1>Jolas Driving School of Learner's & Driver's Licenses</h1>
+                        
+                    </div>
+                </div>
+            </div>
+
+            <div class="auth-body">
+                <h2><i class="fas fa-sign-in-alt"></i> Student Login</h2>
+               
+
+                <!-- Login Form -->
+                <form id="login-form" class="auth-form">
+                    <!-- Username/Full Name Field -->
+                    <div class="form-group">
+                        <label for="username">
+                            <i class="fas fa-user"></i> Full Name
+                        </label>
+                        <div class="input-with-hint">
+                            <input 
+                                type="text" 
+                                id="username" 
+                                name="username" 
+                                placeholder="Enter your name and surname (with or without space)"
+                                required
+                            >
+                            <div class="input-hint">
+                                <i class="fas fa-info-circle"></i>
+                                <span>You may use "JohnDoe" or "John Doe"</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="form-group">
+                        <label for="password">
+                            <i class="fas fa-lock"></i> Password
+                        </label>
+                        <div class="password-container">
+                            <input 
+                                type="password" 
+                                id="password" 
+                                name="password" 
+                                placeholder="Enter your password"
+                                required
+                            >
+                            <button type="button" class="toggle-password" id="toggle-password">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Remember Me & Forgot Password -->
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="remember-me" name="remember-me">
+                            <span class="checkbox-custom"></span>
+                            Remember me
+                        </label>
+                        <a href="forgot-password.html" class="forgot-password">
+                            Forgot Password?
+                        </a>
+                    </div>
+
+                    <!-- Error Message -->
+                    <div class="error-message" id="login-error" style="display: none;">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span id="error-text">Invalid credentials</span>
+                    </div>
+
+                    <!-- Login Button -->
+                    <button type="submit" class="auth-btn primary" id="login-btn">
+                        <i class="fas fa-sign-in-alt"></i> Login to Continue
+                    </button>
+
+                    <!-- Demo Login Option -->
+                    <div class="demo-option">
+                        <p class="demo-text">Unable to Login? Try the Guest Login</p>
+                        <button type="button" class="demo-btn" id="demo-login">
+                            <i class="fas fa-user-circle"></i> Login as Guest
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Divider -->
+                <div class="auth-divider">
+                    <span>Don't have an account?</span>
+                </div>
+
+                <!-- Register Link -->
+                <div class="auth-footer">
+                    <p> <a href="register.html" class="auth-link">Register here</a></p>
+                    
+                </div>
+            </div>
+        </div>
+
+        <!-- System Info -->
+        <div class="system-info">
+            <h3><i class="fas fa-info-circle"></i> Login Instructions</h3>
+            <ul class="info-list">
+                <li><i class="fas fa-check"></i> Use your registered name and surname</li>
+                <li><i class="fas fa-check"></i> Spaces are optional (JohnDoe or John Doe)</li>
+                <li><i class="fas fa-check"></i> Case doesn't matter (john DOE works too)</li>
+                <li><i class="fas fa-check"></i> Forgot password? Use SMS recovery</li>
+                <li><i class="fas fa-check"></i> Contact support if you need help</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay" style="display: none;">
+        <div class="loading-spinner"></div>
+        <p>Logging you in...</p>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+
+        // ========== HANDLE RETURNING FROM PASSWORD RESET ==========
+function handleReturnFromPasswordReset() {
+    // Check if we have a username stored from forgot password
+    const returningUsername = localStorage.getItem('hmv_returning_username');
+    
+    if (returningUsername) {
+        // Fill the username field
+        document.getElementById('username').value = returningUsername;
+        
+        // Clear the stored username
+        localStorage.removeItem('hmv_returning_username');
+        
+        // Auto-focus on password field
+        setTimeout(() => {
+            document.getElementById('password').focus();
+        }, 100);
+        
+        // Show a subtle indicator
+        highlightPasswordField();
+    }
+    
+    // Also check for password reset success parameter
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.has('password_reset')) {
+        // Get the username from the URL or localStorage
+        const resetUsername = urlParams.get('username') || 
+                             localStorage.getItem('hmv_reset_username');
+        
+        if (resetUsername) {
+            document.getElementById('username').value = resetUsername;
+            
+            // Auto-focus on password
+            setTimeout(() => {
+                document.getElementById('password').focus();
+            }, 100);
+            
+            // Show success message
+            showPasswordResetSuccess();
+            
+            // Clean up
+            localStorage.removeItem('hmv_reset_username');
+        }
+    }
+}
+
+function highlightPasswordField() {
+    const passwordField = document.getElementById('password');
+    passwordField.style.borderColor = '#3498db';
+    passwordField.style.boxShadow = '0 0 0 3px rgba(52, 152, 219, 0.2)';
+    
+    // Remove highlight after 3 seconds
+    setTimeout(() => {
+        passwordField.style.borderColor = '';
+        passwordField.style.boxShadow = '';
+    }, 3000);
+}
+
+function showPasswordResetSuccess() {
+    // Create success message
+    const successDiv = document.createElement('div');
+    successDiv.className = 'password-reset-success';
+    successDiv.innerHTML = `
+        <i class="fas fa-check-circle"></i>
+        <div>
+            <strong>Password Reset Successful!</strong>
+            <p>Please enter your new password to login.</p>
+        </div>
+    `;
+    
+    // Add styles if not already in CSS
+    if (!document.querySelector('#password-reset-styles')) {
+        const style = document.createElement('style');
+        style.id = 'password-reset-styles';
+        style.textContent = `
+            .password-reset-success {
+                background: #d4edda;
+                border: 1px solid #c3e6cb;
+                border-radius: 8px;
+                padding: 15px;
+                margin: 15px 0;
+                display: flex;
+                align-items: flex-start;
+                gap: 12px;
+                animation: slideDown 0.3s ease-out;
+            }
+            
+            @keyframes slideDown {
+                from {
+                    opacity: 0;
+                    transform: translateY(-10px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            
+            .password-reset-success i {
+                color: #28a745;
+                font-size: 20px;
+                margin-top: 2px;
+            }
+            
+            .password-reset-success strong {
+                color: #155724;
+                display: block;
+                margin-bottom: 4px;
+            }
+            
+            .password-reset-success p {
+                color: #0f5132;
+                margin: 0;
+                font-size: 14px;
+            }
+        `;
+        document.head.appendChild(style);
+    }
+    
+    // Insert after the form title
+    const formTitle = document.querySelector('.auth-body h2');
+    if (formTitle) {
+        formTitle.parentNode.insertBefore(successDiv, formTitle.nextSibling);
+    }
+    
+    // Auto-remove after 5 seconds
+    setTimeout(() => {
+        successDiv.style.opacity = '0';
+        successDiv.style.transition = 'opacity 0.5s';
+        setTimeout(() => {
+            if (successDiv.parentNode) {
+                successDiv.remove();
+            }
+        }, 500);
+    }, 5000);
+}
+        // Toggle password visibility
+        document.getElementById('toggle-password').addEventListener('click', function() {
+            const passwordInput = document.getElementById('password');
+            const icon = this.querySelector('i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+
+        // Demo login
+        document.getElementById('demo-login').addEventListener('click', function() {
+            document.getElementById('username').value = 'Demo Student';
+            document.getElementById('password').value = 'Demo123!';
+            
+            // Show a hint
+            const errorDiv = document.getElementById('login-error');
+            errorDiv.style.display = 'flex';
+            errorDiv.style.background = '#d4edda';
+            errorDiv.style.color = '#155724';
+            errorDiv.innerHTML = `
+                <i class="fas fa-info-circle"></i>
+                <span>Guest credentials filled. Click "Login to Continue"</span>
+            `;
+        });
+
+        // Form submission
+document.getElementById('login-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+    const rememberMe = document.getElementById('remember-me').checked;
+    
+    // Show loading
+    document.getElementById('loading-overlay').style.display = 'flex';
+    document.getElementById('login-btn').disabled = true;
+    
+    // Clear previous errors
+    const errorDiv = document.getElementById('login-error');
+    errorDiv.style.display = 'none';
+    
+    // Authenticate user
+    setTimeout(() => {
+        const authResult = window.authenticateUser(username, password);
+
+        if (authResult.success) {
+            // Store user session
+            if (rememberMe) {
+                localStorage.setItem('hmv_remember_user', 'true');
+                localStorage.setItem('hmv_username', username);
+                // Do NOT store password for security
+            } else {
+                // Clear remember me data if not checked
+                localStorage.removeItem('hmv_remember_user');
+                localStorage.removeItem('hmv_username');
+            }
+            
+            // Store current user in both places to be safe
+            sessionStorage.setItem('hmv_user', authResult.normalizedUsername);
+            localStorage.setItem('hmv_current_user', authResult.normalizedUsername);
+            
+            // Also store the full user object for easy access
+            localStorage.setItem('hmv_user_data', JSON.stringify(authResult.user));
+            
+            // Redirect to test page
+            window.location.href = 'index.html';
+        } else {
+            // Show error
+            errorDiv.style.display = 'flex';
+            errorDiv.style.background = '#f8d7da';
+            errorDiv.style.color = '#721c24';
+            errorDiv.innerHTML = `
+                <i class="fas fa-exclamation-circle"></i>
+                <span>${authResult.message}</span>
+            `;
+            
+            document.getElementById('loading-overlay').style.display = 'none';
+            document.getElementById('login-btn').disabled = false;
+        }
+    }, 1000);
+});
+
+// Check for remembered user
+window.addEventListener('load', function() {
+    if (localStorage.getItem('hmv_remember_user') === 'true') {
+        const savedUsername = localStorage.getItem('hmv_username');
+        
+        if (savedUsername) {
+            document.getElementById('username').value = savedUsername;
+            document.getElementById('remember-me').checked = true;
+            // Auto-focus on password field for better UX
+            setTimeout(() => {
+                document.getElementById('password').focus();
+            }, 100);
+        }
+    }
+});
+
+// Check for password reset parameter and pre-fill username
+window.addEventListener('load', function() {
+    const urlParams = new URLSearchParams(window.location.search);
+    
+    // Check if coming from password reset
+    if (urlParams.has('password_reset')) {
+        // Get the username from the recovery process
+        const recoveryData = sessionStorage.getItem('hmv_recovery_username');
+        
+        if (recoveryData) {
+            // Set the username field
+            document.getElementById('username').value = recoveryData;
+            
+            // Clear session storage
+            sessionStorage.removeItem('hmv_recovery_username');
+            
+            // Auto-focus on password field after a short delay
+            setTimeout(() => {
+                document.getElementById('password').focus();
+            }, 300);
+            
+            // Show success message
+            const successDiv = document.createElement('div');
+            successDiv.className = 'success-message';
+            successDiv.style.cssText = `
+                background: #d4edda;
+                color: #155724;
+                padding: 12px;
+                border-radius: 6px;
+                margin-bottom: 15px;
+                border: 1px solid #c3e6cb;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            `;
+            successDiv.innerHTML = `
+                <i class="fas fa-check-circle"></i>
+                <span>Password reset successful! Please enter your new password.</span>
+            `;
+            
+            // Insert the message above the login form
+            const loginForm = document.getElementById('login-form');
+            loginForm.parentNode.insertBefore(successDiv, loginForm);
+            
+            // Remove the message after 5 seconds
+            setTimeout(() => {
+                successDiv.style.opacity = '0';
+                successDiv.style.transition = 'opacity 0.5s';
+                setTimeout(() => successDiv.remove(), 500);
+            }, 5000);
+        }
+    }
+    
+    // Also check for remembered user (existing code)
+    if (localStorage.getItem('hmv_remember_user') === 'true') {
+        const savedUsername = localStorage.getItem('hmv_username');
+        
+        if (savedUsername) {
+            document.getElementById('username').value = savedUsername;
+            document.getElementById('remember-me').checked = true;
+            // Focus on password field
+            setTimeout(() => {
+                document.getElementById('password').focus();
+            }, 100);
+        }
+    }
+});
+
+        // Auto-focus on username field when page loads
+document.addEventListener('DOMContentLoaded', function() {
+
+     // Handle returning from password reset
+    handleReturnFromPasswordReset();
+    setTimeout(() => {
+        const usernameField = document.getElementById('username');
+        if (usernameField) {
+            usernameField.focus();
+            // Put cursor at the end of any existing text
+            usernameField.selectionStart = usernameField.selectionEnd = usernameField.value.length;
+        }
+    }, 100);
+
+      if (document.getElementById('username').value) {
+        setTimeout(() => {
+            document.getElementById('password').focus();
+        }, 300);
+    }
+});
+
+// Focus first field (this will be overridden by the DOMContentLoaded event)
+document.getElementById('username')?.focus();
+        
+    </script>
+</body>
+</html>

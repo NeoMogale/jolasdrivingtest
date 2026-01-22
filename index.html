@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jolas Driving School HMV & LMV Learner's Licence Test Series | Sequential Exams</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="logo-section">
+                <div class="logo">
+                    <i class="fas fa-truck-moving"></i>
+                    <h1>Jolas Driving School for Learner's & Drivers License</h1>
+                </div>
+                
+            </div>
+            <div class="header-info">
+                
+                <div class="info-item logout-btn" style="cursor: pointer;">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Logout</span>
+    </div>
+            </div>
+        </header>
+
+        <!-- ===== TEST SERIES SELECTION SCREEN ===== -->
+        <section class="test-series-selection" id="test-series-selection">
+            <div class="selection-header">
+                <h2><i class="fas fa-graduation-cap"></i> HMV & LMV Test Series</h2>
+                <p>Complete all three official test papers in sequence. Each test must be completed before the next one unlocks.</p>
+            </div>
+
+            <!-- Test Series Cards -->
+            <div class="series-cards">
+                <!-- Test 1 Card -->
+                <div class="series-card current" id="test1-card">
+                    <div class="series-number">1</div>
+                    
+                    <h3>Test Paper 1</h3>
+                    <p class="series-description">Official Test Paper 1 - Complete all 64 questions</p>
+                    <div class="series-stats">
+                        <span><i class="fas fa-question-circle"></i> 64 Questions</span>
+                        
+                        <span><i class="fas fa-clock"></i> 60 Minutes</span>
+                    </div>
+                    <div class="series-score" id="test1-score">
+                        <i class="fas fa-trophy"></i>
+                        <span>Not attempted</span>
+                    </div>
+                    <button class="start-series-btn" id="start-test1">
+                        <i class="fas fa-play-circle"></i> Start Test 1
+                    </button>
+                </div>
+
+                <!-- Test 2 Card -->
+                <div class="series-card locked" id="test2-card">
+                    <div class="series-number">2</div>
+                    
+                    <h3>Test Paper 2</h3>
+                    <p class="series-description">Official Test Paper 2 - Complete all 64 questions</p>
+                    <div class="series-stats">
+                        <span><i class="fas fa-question-circle"></i> 64 Questions</span>
+                        
+                        <span><i class="fas fa-clock"></i> 60 Minutes</span>
+                    </div>
+                    <div class="series-score" id="test2-score">
+                        <i class="fas fa-lock"></i>
+                        <span>Complete Test 1 First</span>
+                    </div>
+                    <button class="start-series-btn" id="start-test2" disabled>
+                        <i class="fas fa-lock"></i> Locked
+                    </button>
+                </div>
+
+                <!-- Test 3 Card -->
+                <div class="series-card locked" id="test3-card">
+                    <div class="series-number">3</div>
+                    
+                    <h3>Test Paper 3</h3>
+                    <p class="series-description">Official Test Paper 3 - Complete all 64 questions</p>
+                    <div class="series-stats">
+                        <span><i class="fas fa-question-circle"></i> 64 Questions</span>
+                       
+                        <span><i class="fas fa-clock"></i> 60 Minutes</span>
+                    </div>
+                    <div class="series-score" id="test3-score">
+                        <i class="fas fa-lock"></i>
+                        <span>Complete Test 2 First</span>
+                    </div>
+                    <button class="start-series-btn" id="start-test3" disabled>
+                        <i class="fas fa-lock"></i> Locked
+                    </button>
+                </div>
+            </div>
+
+            <!-- Progress Tracker -->
+            <div class="series-progress">
+                <h3><i class="fas fa-chart-line"></i> Your Progress</h3>
+                <div class="progress-track">
+                    <!-- Test 1 Progress -->
+                    <div class="progress-step current" id="progress-step-1">
+                        <div class="step-circle">1</div>
+                        <div class="step-info">
+                            <h4>Test 1</h4>
+                            <p class="step-status" id="step-status-1">Ready to start</p>
+                            <p class="step-score" id="step-score-1">Score: --</p>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-connector" id="connector-1-2"></div>
+                    
+                    <!-- Test 2 Progress -->
+                    <div class="progress-step locked" id="progress-step-2">
+                        <div class="step-circle">2</div>
+                        <div class="step-info">
+                            <h4>Test 2</h4>
+                            <p class="step-status" id="step-status-2">Locked</p>
+                            <p class="step-score" id="step-score-2">Score: --</p>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-connector" id="connector-2-3"></div>
+                    
+                    <!-- Test 3 Progress -->
+                    <div class="progress-step locked" id="progress-step-3">
+                        <div class="step-circle">3</div>
+                        <div class="step-info">
+                            <h4>Test 3</h4>
+                            <p class="step-status" id="step-status-3">Locked</p>
+                            <p class="step-score" id="step-score-3">Score: --</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Overall Stats -->
+                <div class="overall-stats">
+                    <div class="stat-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Tests Completed: <strong id="completed-count">0</strong>/3</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-percentage"></i>
+                        <span>Average Score: <strong id="average-score">0%</strong></span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Last Attempt: <strong id="last-attempt">--</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Test Configuration -->
+            <div class="test-configuration">
+                <h3><i class="fas fa-sliders-h"></i> Test Settings</h3>
+                <div class="config-options">
+                    <div class="config-group">
+                        <label for="time-limit">
+                            <i class="fas fa-stopwatch"></i> Time Limit per Test:
+                        </label>
+                        <select id="time-limit">
+                            
+                            <option value="60" selected>60 Minutes (Official Exam Time)</option>
+                            
+                        </select>
+                    </div>
+
+                    <!--  question order section  -->
+<div class="config-group">
+    <label>
+        <i class="fas fa-sort"></i> Question Order:
+    </label>
+    <div class="question-order-info" id="question-order-info">
+        <!-- This will be dynamically updated -->
+        <div class="order-status sequential">
+            <i class="fas fa-list-ol"></i>
+            <span>Sequential Order (First Attempt)</span>
+        </div>
+    </div>
+</div>
+
+                    <!-- show answers section s: -->
+<div class="config-group">
+    <label>
+        <i class="fas fa-eye"></i> Show Answers:
+    </label>
+    <div class="radio-options">
+        <label class="radio-label">
+            <input type="radio" name="show-answers" value="end" checked>
+            <span class="radio-custom"></span>
+            At End of Test
+        </label>
+    </div>
+</div>
+                </div>
+                
+                <!-- Reset Progress Button -->
+                <div class="reset-section">
+                    <button id="reset-progress" class="reset-btn">
+                        <i class="fas fa-redo"></i> Reset All Progress
+                    </button>
+                    <p class="reset-note">This will clear all test results and start from Test 1 again.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== TEST SCREEN (Hidden Initially) ===== -->
+        <section class="test-screen" id="test-screen" style="display: none;">
+            <div class="test-header">
+                <div class="test-title-section">
+                    <button id="back-to-series" class="back-btn">
+                        <i class="fas fa-arrow-left"></i> Back to Series
+                    </button>
+                    
+                </div>
+                
+                <div class="test-progress-section">
+                    <div class="progress-info">
+                        <div class="progress-bar-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progress-fill"></div>
+                            </div>
+                            <div class="progress-text" id="progress-text">Question 1 of 64</div>
+                        </div>
+                        
+                       <!-- Timer Spectrum Container -->
+<div class="timer-spectrum-container" id="timer-spectrum">
+    <div class="timer-spectrum-bar">
+        <div class="timer-spectrum-progress" id="timer-spectrum-progress"></div>
+    </div>
+    <div class="time-left-indicator">
+        
+        <div class="timer-warning" id="timer-warning">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span id="warning-text">Running out of time!</span>
+        </div>
+    </div>
+</div>
+
+<div class="test-stats">
+    <div class="stat-item">
+        <i class="fas fa-clock"></i>
+        <span id="timer" class="timer-green">60:00</span>
+    </div>
+    <div class="stat-item">
+        <i class="fas fa-check-circle"></i>
+        <span id="correct-count">0</span> Correct
+    </div>
+    <div class="stat-item">
+        <i class="fas fa-times-circle"></i>
+        <span id="incorrect-count">0</span> Incorrect
+    </div>
+</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question Container -->
+            <div class="question-container">
+                <!-- Question Image Section -->
+                <div class="question-image-section">
+                    <div class="image-container" id="image-container">
+                        <div class="image-placeholder" id="image-placeholder">
+                            <i class="fas fa-image"></i>
+                            <p>No image for this question</p>
+                        </div>
+                        <img id="question-image" src="" alt="Question Image" style="display: none;">
+                    </div>
+                    <div class="image-caption" id="image-caption">
+                        <i class="fas fa-info-circle"></i>
+                        <span id="caption-text">Question from official test paper</span>
+                    </div>
+                </div>
+
+                <!-- Question Content Section -->
+                <div class="question-content-section">
+                    <div class="question-number">
+                        Question <span id="question-number">1</span> of <span id="total-questions">64</span>
+                        <span class="test-indicator" id="test-indicator">Test 1</span>
+                    </div>
+                    
+                    <div class="question-text" id="question-text">
+                        Loading question...
+                    </div>
+
+                    <!-- Options Container -->
+                    <div class="options-container" id="options-container">
+                        <!-- Options will be dynamically inserted here -->
+                    </div>
+
+                    <!-- Navigation and Controls -->
+                    <div class="question-controls">
+                        <div class="nav-buttons">
+                            <button id="prev-btn" class="nav-btn" disabled>
+                                <i class="fas fa-chevron-left"></i> Previous
+                            </button>
+                            <button id="next-btn" class="nav-btn">
+                                Next <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button id="mark-btn" class="action-btn mark-btn">
+                                <i class="far fa-bookmark"></i> Mark for Review
+                            </button>
+                            <button id="submit-test-btn" class="action-btn submit-btn">
+                                <i class="fas fa-paper-plane"></i> Submit Test
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Answer Feedback -->
+                    <div class="answer-feedback" id="answer-feedback" style="display: none;">
+                        <div class="feedback-header">
+                            <h4><i class="fas fa-lightbulb"></i> Answer Feedback</h4>
+                            <button id="close-feedback" class="close-btn">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="feedback-content" id="feedback-content">
+                            <!-- Feedback will be inserted here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question List Sidebar -->
+            <div class="question-sidebar" id="question-sidebar">
+                <div class="sidebar-header">
+                    <h4><i class="fas fa-list-ol"></i> Question List</h4>
+                    <button id="toggle-sidebar" class="toggle-btn">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="question-grid" id="question-grid">
+                    <!-- Question numbers will be dynamically inserted here -->
+                </div>
+                <div class="sidebar-legend">
+                    <div class="legend-item">
+                        <span class="legend-dot answered"></span> Answered
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-dot current"></span> Current
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-dot marked"></span> Marked
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== RESULTS SCREEN (Hidden Initially) ===== -->
+        <section class="results-screen" id="results-screen" style="display: none;">
+            <div class="results-header">
+                <h2><i class="fas fa-chart-bar"></i> Test Results</h2>
+                <div class="test-info-badge" id="test-info-badge">
+                    <i class="fas fa-file-alt"></i>
+                    <span id="results-test-name">Test 1 Results</span>
+                </div>
+                <p id="test-completion-info">Completed on <span id="completion-date">Loading...</span></p>
+            </div>
+
+            <!-- Score Summary -->
+            <div class="score-summary">
+                <div class="score-card main-score">
+                    <div class="score-circle">
+                        <div class="circle-progress" id="circle-progress">
+                            <svg width="120" height="120" viewBox="0 0 120 120">
+                                <circle class="progress-bg" cx="60" cy="60" r="54"></circle>
+                                <circle class="progress-bar" cx="60" cy="60" r="54" id="progress-circle"></circle>
+                            </svg>
+                            <div class="score-percent" id="score-percent">0%</div>
+                        </div>
+                    </div>
+                    <div class="score-details">
+                        <h3 id="result-title">Test Results</h3>
+                        <div class="score-breakdown">
+                            <div class="breakdown-item correct">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Correct: <strong id="result-correct">0</strong></span>
+                            </div>
+                            <div class="breakdown-item incorrect">
+                                <i class="fas fa-times-circle"></i>
+                                <span>Incorrect: <strong id="result-incorrect">0</strong></span>
+                            </div>
+                            <div class="breakdown-item skipped">
+                                <i class="fas fa-forward"></i>
+                                <span>Skipped: <strong id="result-skipped">0</strong></span>
+                            </div>
+                            <div class="breakdown-item total">
+                                <i class="fas fa-list-ol"></i>
+                                <span>Total: <strong id="result-total">64</strong></span>
+                            </div>
+                        </div>
+                        <div class="pass-fail-badge" id="pass-fail-badge">
+                            <span class="badge fail">FAIL</span>
+                            <p>You need <strong id="needed-score">48</strong> correct answers to pass (75%)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Performance Stats -->
+                <div class="performance-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon time">
+                            <i class="fas fa-stopwatch"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h4>Time Taken</h4>
+                            <p class="stat-value" id="time-taken">0:00</p>
+                            <p class="stat-label">Minutes:Seconds</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon speed">
+                            <i class="fas fa-tachometer-alt"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h4>Average Time</h4>
+                            <p class="stat-value" id="average-time">0s</p>
+                            <p class="stat-label">Per Question</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon accuracy">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h4>Accuracy</h4>
+                            <p class="stat-value" id="accuracy-rate">0%</p>
+                            <p class="stat-label">Correct Answers</p>
+                        </div>
+                    </div>
+                    
+                    
+                </div>
+            </div>
+
+            <!-- Next Test Card (Only shown if passed) -->
+            <div class="next-test-card" id="next-test-card" style="display: none;">
+                <div class="next-test-content">
+                    <div class="next-test-icon">
+                        <i class="fas fa-unlock"></i>
+                    </div>
+                    <div class="next-test-info">
+                        <h3><i class="fas fa-trophy"></i> Congratulations!</h3>
+                        <p>You've passed <strong id="passed-test-name">Test 1</strong>. </p>
+                        <div class="next-test-action">
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Results -->
+            <div class="detailed-results">
+                <div class="results-tabs">
+                    <button class="tab-btn active" data-tab="review">
+                        <i class="fas fa-search"></i> Review Answers
+                    </button>
+                    <button class="tab-btn" data-tab="categories">
+                        <i class="fas fa-chart-pie"></i> Category Performance
+                    </button>
+                    <button class="tab-btn" data-tab="comparison">
+                        <i class="fas fa-chart-bar"></i> Series Comparison
+                    </button>
+                </div>
+
+                <!-- Review Answers Tab -->
+                <div class="tab-content active" id="review-tab">
+                    <div class="review-controls">
+                        <div class="filter-controls">
+                            <button class="filter-btn active" data-filter="all">All Questions</button>
+                            <button class="filter-btn" data-filter="correct">Correct Only</button>
+                            <button class="filter-btn" data-filter="incorrect">Incorrect Only</button>
+                            <button class="filter-btn" data-filter="marked">Marked Only</button>
+                        </div>
+                        <div class="search-controls">
+                            <input type="text" id="search-answers" placeholder="Search in questions...">
+                            <button class="search-btn">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="answers-list" id="answers-list">
+                        <!-- Answers will be dynamically inserted here -->
+                    </div>
+                </div>
+
+                <!-- Category Performance Tab -->
+                <div class="tab-content" id="categories-tab">
+                    <div class="category-chart" id="category-chart">
+                        <div class="chart-placeholder">
+                            <i class="fas fa-chart-pie"></i>
+                            <p>Category performance will be displayed here</p>
+                            <small>Based on question categories in this test</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Series Comparison Tab -->
+                <div class="tab-content" id="comparison-tab">
+                    <div class="comparison-chart" id="comparison-chart">
+                        <div class="chart-placeholder">
+                            <i class="fas fa-chart-bar"></i>
+                            <p>Test series comparison will be displayed here</p>
+                            <small>Compare your scores across all completed tests</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Actions -->
+            <div class="results-actions">
+                <button id="retake-test-btn" class="action-btn primary">
+                    <i class="fas fa-redo"></i> Retake This Test
+                </button>
+                <button id="back-to-series-btn" class="action-btn secondary">
+                    <i class="fas fa-clipboard-list"></i> Back to Test Series
+                </button>
+                <button id="print-results-btn" class="action-btn tertiary">
+                    <i class="fas fa-print"></i> Print Results
+                </button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            
+            <div class="footer-section">
+                <p>&copy; 2026 Jolas Driving School for Learner's and Driver's License Exam System | Version 2.0.</p>
+                
+            </div>
+        </footer>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+
+    <script>
+// Check login status on page load
+document.addEventListener('DOMContentLoaded', function() {
+    // Check if user is logged in
+    const currentUser = localStorage.getItem('hmv_current_user') || sessionStorage.getItem('hmv_user');
+    
+    if (!currentUser) {
+        // Check if there are any registered users
+        const users = JSON.parse(localStorage.getItem('hmv_users') || '{}');
+        const hasUsers = Object.keys(users.users || users).length > 0;
+        
+        if (!hasUsers) {
+            // No users exist, redirect to register
+            setTimeout(() => {
+                window.location.href = 'register.html';
+            }, 100);
+        } else {
+            // Users exist but not logged in, redirect to login
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 100);
+        }
+    }
+    // If user is logged in, stay on index.html (which is the test series page)
+});
+</script>
+</body>
+</html>

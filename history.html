@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test History - Jolas Driving School</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4a6ee0 0%, #6a52a3 100%);
+            padding: 30px;
+            color: white;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn-primary:hover {
+            background: #f8f9fa;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #0da271;
+            transform: translateY(-2px);
+        }
+
+        .history-container {
+            padding: 30px;
+        }
+
+        .test-section {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid #667eea;
+            transition: transform 0.3s ease;
+        }
+
+        .test-section:hover {
+            transform: translateY(-3px);
+        }
+
+        .test-section h2 {
+            color: #2d3748;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .test-section h2 i {
+            color: #667eea;
+        }
+
+        .attempts-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .attempt-card {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 20px;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .attempt-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 6px;
+        }
+
+        .attempt-card.fail::before {
+            background: #e74c3c;
+        }
+
+        .attempt-card.pass::before {
+            background: #f39c12;
+        }
+
+        .attempt-card.distinction::before {
+            background: #2ecc71;
+        }
+
+        .attempt-card:hover {
+            border-color: #cbd5e0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .attempt-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .attempt-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .attempt-number {
+            background: #667eea;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .attempt-date {
+            font-size: 1rem;
+            color: #4a5568;
+        }
+
+        .attempt-date strong {
+            color: #2d3748;
+        }
+
+        .attempt-score {
+            font-size: 1.8rem;
+            font-weight: bold;
+            padding: 8px 20px;
+            border-radius: 25px;
+            background: white;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .attempt-score.fail {
+            color: #e74c3c;
+            border: 2px solid #e74c3c;
+        }
+
+        .attempt-score.pass {
+            color: #f39c12;
+            border: 2px solid #f39c12;
+        }
+
+        .attempt-score.distinction {
+            color: #2ecc71;
+            border: 2px solid #2ecc71;
+        }
+
+        .attempt-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-item i {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        .stat-item.correct i {
+            color: #2ecc71;
+        }
+
+        .stat-item.incorrect i {
+            color: #e74c3c;
+        }
+
+        .stat-item.time i {
+            color: #3498db;
+        }
+
+        .stat-item.marked i {
+            color: #9b59b6;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #718096;
+            margin-top: 5px;
+        }
+
+        .stat-value {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2d3748;
+        }
+
+        .performance-summary {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .summary-title {
+            font-weight: bold;
+            color: #4a5568;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .summary-item {
+            background: #edf2f7;
+            padding: 12px;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .summary-value {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #2d3748;
+        }
+
+        .summary-label {
+            font-size: 0.85rem;
+            color: #718096;
+            margin-top: 4px;
+        }
+
+        .no-history {
+            text-align: center;
+            padding: 60px 20px;
+            color: #718096;
+        }
+
+        .no-history i {
+            font-size: 4rem;
+            color: #cbd5e0;
+            margin-bottom: 20px;
+        }
+
+        .no-history h3 {
+            font-size: 1.8rem;
+            color: #4a5568;
+            margin-bottom: 10px;
+        }
+
+        .no-history p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .test-status-badge {
+            display: inline-block;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-left: 15px;
+        }
+
+        .status-completed {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .status-current {
+            background: #bee3f8;
+            color: #2a4365;
+        }
+
+        .status-locked {
+            background: #fed7d7;
+            color: #742a2a;
+        }
+
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+
+        .legend-fail {
+            background: #e74c3c;
+        }
+
+        .legend-pass {
+            background: #f39c12;
+        }
+
+        .legend-distinction {
+            background: #2ecc71;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .attempt-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .attempt-score {
+                font-size: 1.5rem;
+                padding: 6px 15px;
+            }
+
+            .attempt-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .test-section {
+                padding: 20px;
+            }
+
+            .history-container {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .attempt-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .header-actions {
+                flex-direction: column;
+            }
+        }
+
+        @media print {
+            body {
+                background: white !important;
+                padding: 0 !important;
+            }
+
+            .container {
+                box-shadow: none !important;
+                border-radius: 0 !important;
+            }
+
+            .btn, .legend {
+                display: none !important;
+            }
+
+            .attempt-card {
+                break-inside: avoid;
+                border: 1px solid #ddd !important;
+                box-shadow: none !important;
+            }
+
+            .test-section {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>
+                <i class="fas fa-history"></i>
+                Test Attempt History
+            </h1>
+            <p>Track your progress across all tests and review past performances</p>
+            
+            <div class="header-actions">
+                <button class="btn btn-primary" onclick="window.location.href='index.html'">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Test Series
+                </button>
+                <button class="btn btn-secondary" onclick="window.print()">
+                    <i class="fas fa-print"></i>
+                    Print History
+                </button>
+                
+            </div>
+        </div>
+
+        <div class="legend">
+            <div class="legend-item">
+                <span class="legend-color legend-fail"></span>
+                <span>Fail (0-49%)</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color legend-pass"></span>
+                <span>Pass (50-74%)</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color legend-distinction"></span>
+                <span>Distinction (75-100%)</span>
+            </div>
+        </div>
+
+        <div class="history-container" id="history-container">
+            <!-- History will be loaded here dynamically -->
+        </div>
+    </div>
+
+   <script>
+    // Utility functions
+    function getScoreColor(score) {
+        if (score >= 75) return '#2ecc71';
+        if (score >= 50) return '#f39c12';
+        return '#e74c3c';
+    }
+
+    function getScoreClass(score) {
+        if (score >= 75) return 'distinction';
+        if (score >= 50) return 'pass';
+        return 'fail';
+    }
+
+    function formatTime(seconds) {
+        if (!seconds) return '--:--';
+        const minutes = Math.floor(seconds / 60);
+        const remainingSeconds = seconds % 60;
+        return `${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+    }
+
+    function formatDate(dateString) {
+        const date = new Date(dateString);
+        return date.toLocaleDateString('en-ZA', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+    }
+
+    // Load ALL history from localStorage (USER-SPECIFIC)
+function loadAllHistory() {
+    const historyContainer = document.getElementById('history-container');
+    
+    // Check if user is logged in
+    const currentUser = localStorage.getItem('hmv_current_user');
+    if (!currentUser) {
+        historyContainer.innerHTML = `
+            <div class="no-history">
+                <i class="fas fa-user-lock"></i>
+                <h3>Please Log In</h3>
+                <p>You need to be logged in to view your test history.</p>
+                <button class="btn btn-primary" onclick="window.location.href='login.html'">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Go to Login
+                </button>
+            </div>
+        `;
+        return;
+    }
+
+    // Load USER-SPECIFIC progress data
+    let allProgressData = {};
+    try {
+        const currentProgress = localStorage.getItem(`hmvTestSeriesProgress_${currentUser}`);
+        if (currentProgress) {
+            const parsed = JSON.parse(currentProgress);
+            if (parsed.seriesProgress) {
+                allProgressData = parsed;
+            }
+        }
+    } catch (e) {
+        console.error('Error loading history:', e);
+    }
+
+        // Ensure we have the right structure
+        if (!allProgressData.seriesProgress) {
+            allProgressData.seriesProgress = { 
+                test1: { attempts: [] }, 
+                test2: { attempts: [] }, 
+                test3: { attempts: [] } 
+            };
+        }
+
+        const progress = allProgressData.seriesProgress;
+        let hasHistory = false;
+        let totalAttempts = 0;
+        
+        // Clear container
+        historyContainer.innerHTML = '';
+        
+        // Generate history for each test
+        for (let i = 1; i <= 3; i++) {
+            const testKey = `test${i}`;
+            const testData = progress[testKey];
+            
+            if (testData && testData.attempts && testData.attempts.length > 0) {
+                hasHistory = true;
+                totalAttempts += testData.attempts.length;
+                
+                // Create test section
+                const testSection = document.createElement('div');
+                testSection.className = 'test-section';
+                testSection.innerHTML = `
+                    <h2>
+                        <i class="fas fa-file-alt"></i>
+                        Test ${i}
+                        <span style="font-size: 1rem; color: #718096; margin-left: 10px;">
+                            ${testData.attempts.length} attempt${testData.attempts.length !== 1 ? 's' : ''}
+                        </span>
+                    </h2>
+                    <div class="attempts-container" id="test${i}-attempts"></div>
+                `;
+                
+                historyContainer.appendChild(testSection);
+                
+                // Add attempts (sorted by date, newest first)
+                const attemptsContainer = document.getElementById(`test${i}-attempts`);
+                const sortedAttempts = [...testData.attempts].sort((a, b) => 
+                    new Date(b.date) - new Date(a.date)
+                );
+                
+                sortedAttempts.forEach((attempt, index) => {
+                    const attemptNumber = sortedAttempts.length - index;
+                    const scoreClass = getScoreClass(attempt.score);
+                    const scoreColor = getScoreColor(attempt.score);
+                    
+                    const attemptCard = document.createElement('div');
+                    attemptCard.className = `attempt-card ${scoreClass}`;
+                    attemptCard.setAttribute('data-attempt-id', attempt.id);
+                    
+                    attemptCard.innerHTML = `
+                        <div class="attempt-header">
+                            <div class="attempt-info">
+                                <div class="attempt-number">${attemptNumber}</div>
+                                <div class="attempt-date">
+                                    <strong>Attempt #${attemptNumber}</strong> • ${formatDate(attempt.date)}
+                                </div>
+                            </div>
+                            <div class="attempt-score" style="color: ${scoreColor}">
+                                ${attempt.score}%
+                            </div>
+                        </div>
+                        <div class="attempt-stats">
+                            <div class="stat-item">
+                                <i class="fas fa-check-circle" style="color: #2ecc71"></i>
+                                <div>Correct: ${attempt.correctAnswers || 0}</div>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-times-circle" style="color: #e74c3c"></i>
+                                <div>Incorrect: ${attempt.incorrectAnswers || 0}</div>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-clock" style="color: #3498db"></i>
+                                <div>Time: ${formatTime(attempt.timeTaken)}</div>
+                            </div>
+                        </div>
+                        <div class="wrong-answers-section" style="margin-top: 15px;">
+                            <button class="toggle-wrong-answers" onclick="toggleWrongAnswers(this)" 
+                                    data-attempt-id="${attempt.id}" data-test-number="${i}">
+                                <i class="fas fa-chevron-down"></i>
+                                Show Wrong Answers (${attempt.incorrectAnswers || 0})
+                            </button>
+                            <div class="wrong-answers-list" style="display: none; margin-top: 10px; padding: 15px; background: #f8f9fa; border-radius: 8px; border: 1px solid #e2e8f0;">
+                                <div class="loading" style="text-align: center; color: #666;">
+                                    <i class="fas fa-spinner fa-spin"></i> Loading wrong answers...
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    attemptsContainer.appendChild(attemptCard);
+                });
+            }
+        }
+        
+        if (!hasHistory) {
+            historyContainer.innerHTML = `
+                <div class="no-history">
+                    <i class="fas fa-clipboard-list"></i>
+                    <h3>No Test History Found</h3>
+                    <p>You haven't completed any tests yet. Start your first test to track your progress here.</p>
+                    <button class="btn btn-primary" onclick="window.location.href='index.html'">
+                        <i class="fas fa-play-circle"></i>
+                        Start Your First Test
+                    </button>
+                </div>
+            `;
+        } else {
+            // Add summary
+            const summarySection = document.createElement('div');
+            summarySection.className = 'test-section';
+            summarySection.innerHTML = `
+                <h2><i class="fas fa-chart-bar"></i> Overall History Summary</h2>
+                <div class="summary-grid">
+                    <div class="summary-item">
+                        <div class="summary-value">${totalAttempts}</div>
+                        <div class="summary-label">Total Attempts</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-value">${new Date().toLocaleDateString()}</div>
+                        <div class="summary-label">Last Viewed</div>
+                    </div>
+                </div>
+                <p style="margin-top: 15px; color: #666; font-size: 0.9rem;">
+                    <i class="fas fa-info-circle"></i>
+                    Your test history is saved permanently. Click "Show Wrong Answers" to see detailed feedback.
+                </p>
+            `;
+            historyContainer.insertBefore(summarySection, historyContainer.firstChild);
+        }
+    }
+
+    function toggleWrongAnswers(button) {
+        const section = button.closest('.wrong-answers-section');
+        const list = section.querySelector('.wrong-answers-list');
+        const icon = button.querySelector('i');
+        const attemptId = button.getAttribute('data-attempt-id');
+        const testNumber = button.getAttribute('data-test-number');
+        
+        if (list.style.display === 'none') {
+            list.style.display = 'block';
+            icon.className = 'fas fa-chevron-up';
+            button.innerHTML = `<i class="fas fa-chevron-up"></i> Hide Wrong Answers`;
+            
+            // Load wrong answers
+            loadWrongAnswers(list, attemptId, testNumber);
+        } else {
+            list.style.display = 'none';
+            icon.className = 'fas fa-chevron-down';
+            button.innerHTML = `<i class="fas fa-chevron-down"></i> Show Wrong Answers`;
+        }
+    }
+
+    function loadWrongAnswers(listElement, attemptId, testNumber) {
+    // Get current user
+    const currentUser = localStorage.getItem('hmv_current_user');
+    if (!currentUser) {
+        listElement.innerHTML = '<p style="color: #e74c3c;"><i class="fas fa-exclamation-circle"></i> Please log in to view detailed answers</p>';
+        return;
+    }
+    
+    // Load USER-SPECIFIC progress data
+    let allProgressData = {};
+    try {
+        const currentProgress = localStorage.getItem(`hmvTestSeriesProgress_${currentUser}`);
+        if (currentProgress) {
+            const parsed = JSON.parse(currentProgress);
+            if (parsed.seriesProgress) {
+                allProgressData = parsed;
+            }
+        }
+    } catch (e) {
+        console.error('Error loading wrong answers:', e);
+        listElement.innerHTML = '<p style="color: #e74c3c;"><i class="fas fa-exclamation-circle"></i> Error loading wrong answers</p>';
+        return;
+    }
+    
+    const progress = allProgressData.seriesProgress;
+    const testKey = `test${testNumber}`;
+    const testData = progress[testKey];
+    
+    if (!testData || !testData.attempts) {
+        listElement.innerHTML = '<p><em>No attempt data found</em></p>';
+        return;
+    }
+    
+    // Find the specific attempt
+    const attempt = testData.attempts.find(a => a.id == attemptId);
+    if (!attempt || !attempt.questionDetails) {
+        listElement.innerHTML = '<p><em>No detailed question data available for this attempt</em></p>';
+        return;
+    }
+    
+    // Filter wrong answers (incorrect AND not skipped)
+    const wrongAnswers = attempt.questionDetails.filter(q => !q.isCorrect && !q.isSkipped);
+    
+    if (wrongAnswers.length === 0) {
+        listElement.innerHTML = '<p style="color: #2ecc71;"><i class="fas fa-check-circle"></i> No wrong answers in this attempt!</p>';
+        return;
+    }
+    
+    // Display wrong answers
+    let html = '<div class="wrong-answers-container">';
+    html += `<h4 style="margin-bottom: 15px; color: #e74c3c;"><i class="fas fa-times-circle"></i> Wrong Answers (${wrongAnswers.length})</h4>`;
+    
+    wrongAnswers.forEach((question, index) => {
+        html += `
+            <div class="wrong-answer-item" style="margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #e2e8f0;">
+                <div style="font-weight: bold; margin-bottom: 8px; color: #2d3748;">
+                    <span style="background: #e74c3c; color: white; padding: 2px 8px; border-radius: 4px; margin-right: 8px;">Q${question.questionNumber}</span>
+                    ${question.questionText}
+                </div>
+                
+                <div style="margin: 8px 0; padding: 8px; background: #f8d7da; border-radius: 4px; border-left: 4px solid #e74c3c;">
+                    <div style="font-weight: bold; color: #721c24; margin-bottom: 4px;">
+                        <i class="fas fa-times"></i> Your Answer:
+                    </div>
+                    <div style="color: #721c24;">
+                        ${question.userAnswerText ? `${String.fromCharCode(65 + question.userAnswer)}. ${question.userAnswerText}` : 'Not answered'}
+                    </div>
+                </div>
+                
+                <div style="margin: 8px 0; padding: 8px; background: #d4edda; border-radius: 4px; border-left: 4px solid #2ecc71;">
+                    <div style="font-weight: bold; color: #155724; margin-bottom: 4px;">
+                        <i class="fas fa-check"></i> Correct Answer:
+                    </div>
+                    <div style="color: #155724;">
+                        ${String.fromCharCode(65 + question.correctAnswer)}. ${question.correctAnswerText}
+                    </div>
+                </div>
+                
+                ${question.category ? `<div style="font-size: 0.85rem; color: #666; margin-top: 5px;"><strong>Category:</strong> ${question.category.join(', ')}</div>` : ''}
+                
+                ${question.note ? `<div style="font-size: 0.85rem; color: #666; margin-top: 5px; padding: 8px; background: #f0f0f0; border-radius: 4px;"><strong>Note:</strong> ${question.note}</div>` : ''}
+            </div>
+        `;
+    });
+    
+    html += '</div>';
+    listElement.innerHTML = html;
+}
+    // Load history when page loads
+    document.addEventListener('DOMContentLoaded', loadAllHistory);
+
+    // Auto-refresh every 10 seconds
+    setInterval(loadAllHistory, 10000);
+    
+    function downloadHistory() {
+        alert('Export feature would generate a PDF of your test history.\n\nIn a production system, this would:\n1. Generate a PDF report\n2. Include all test attempts\n3. Show progress charts\n4. Include detailed statistics\n\nFor now, use the Print button to save as PDF.');
+    }
+</script>
+</body>
+</html>

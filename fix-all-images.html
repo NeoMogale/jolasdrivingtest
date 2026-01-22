@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fix Image Paths</title>
+    <script>
+        function fixImages() {
+            // Get the text from questions.js
+            const originalText = document.getElementById('questionsText').value;
+            
+            // Add 'images/' to all image paths
+            let fixedText = originalText.replace(
+                /image:\s*"([^"]+\.(jpg|jpeg|png|gif|JPG|JPEG|PNG|GIF))"/gi,
+                'image: "images/$1"'
+            );
+            
+            // Also fix paths that already have images/ but wrong case
+            fixedText = fixedText.replace(
+                /image:\s*"Images\//gi,
+                'image: "images/'
+            );
+            
+            document.getElementById('fixedText').value = fixedText;
+            document.getElementById('result').style.display = 'block';
+        }
+        
+        function copyText() {
+            const textarea = document.getElementById('fixedText');
+            textarea.select();
+            document.execCommand('copy');
+            alert('Copied to clipboard!');
+        }
+    </script>
+</head>
+<body style="font-family: Arial; padding: 20px;">
+    <h1>Fix Image Paths in questions.js</h1>
+    <p>1. Open your questions.js file</p>
+    <p>2. Copy ALL the content (Ctrl+A, Ctrl+C)</p>
+    <p>3. Paste it here:</p>
+    <textarea id="questionsText" rows="20" cols="100" placeholder="Paste your entire questions.js content here"></textarea>
+    <br><br>
+    <button onclick="fixImages()" style="padding: 10px 20px; font-size: 16px;">Fix Image Paths</button>
+    
+    <div id="result" style="display: none; margin-top: 30px;">
+        <h2>Fixed Content:</h2>
+        <p>Copy this and replace your questions.js:</p>
+        <textarea id="fixedText" rows="20" cols="100"></textarea>
+        <br><br>
+        <button onclick="copyText()" style="padding: 10px 20px; font-size: 16px;">Copy Fixed Text</button>
+    </div>
+</body>
+</html>

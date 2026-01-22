@@ -1,0 +1,42 @@
+{
+  "users": {
+    "demostudent": {
+      "name": "Demo",
+      "surname": "Student",
+      "password": "$2y$10$DummyHashForDemo123!", 
+      "phone": "+27123456789",
+      "created": "2023-10-15T10:30:00Z",
+      "progress": {
+        "test1": {
+          "completed": true,
+          "score": 85,
+          "date": "2023-10-15T11:30:00Z",
+          "time_taken": 45,
+          "answers": {}
+        },
+        "test2": {
+          "completed": false,
+          "score": 0,
+          "date": null,
+          "time_taken": 0,
+          "answers": {}
+        },
+        "test3": {
+          "completed": false,
+          "score": 0,
+          "date": null,
+          "time_taken": 0,
+          "answers": {}
+        }
+      },
+      "last_login": "2023-10-15T10:35:00Z"
+    }
+  },
+  "settings": {
+    "password_min_length": 8,
+    "password_requires_uppercase": true,
+    "password_requires_lowercase": true,
+    "password_requires_numbers": true,
+    "password_requires_special": true
+  }
+}
