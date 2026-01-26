@@ -68,7 +68,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 1,
                 category: ["road_signs"],
-                image: "images/T1Q4.jpg",
+                image: "images\T1Q4.jpg",
                 source: "Test 1, Demo Question 4",
                 difficulty: "easy"
             },
@@ -96,7 +96,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["road_signs", "heavy_vehicle_specific"],
-                image: "images/T1Q6.jpg",
+                image: "images\T1Q6.jpg",
                 source: "Test 1, Question 2",
                 difficulty: "medium"
             },
@@ -124,7 +124,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 1,
                 category: ["road_signs"],
-                image: "images/T1Q8.jpg",
+                image: "images\T1Q8.jpg",
                 source: "Test 1, Question 4",
                 difficulty: "medium"
             },
@@ -152,7 +152,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["road_signs"],
-                image: "images/T1Q10.jpg",
+                image: "images\T1Q10.jpg",
                 source: "Test 1, Question 6",
                 difficulty: "medium"
             },
@@ -166,7 +166,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["rules_of_the_road", "safety"],
-                image: "images/T1Q11_22_64.jpg",
+                image: "images\T1Q11_22_64.jpg",
                 source: "Test 1, Question 7",
                 difficulty: "easy"
             },
@@ -194,7 +194,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 0,
                 category: ["heavy_vehicle_specific", "safety"],
-                image: "images/T2Q20.jpg",
+                image: "images\T2Q20.jpg",
                 source: "Test 1, Question 9",
                 difficulty: "medium"
             },
@@ -208,7 +208,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 1,
                 category: ["pedestrians", "rules_of_the_road"],
-                image: "images/pedestrian_crossing_sign.jpg",
+                image: "images\pedestrian_crossing_sign.jpg",
                 source: "Test 1, Question 14",
                 difficulty: "easy"
             },
@@ -222,7 +222,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 0,
                 category: ["road_signs"],
-                image: "images/T1Q15.jpg",
+                image: "images\T1Q15.jpg",
                 source: "Test 1, Question 15",
                 difficulty: "medium"
             },
@@ -236,7 +236,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["road_signs", "general"],
-                image: "images/temporary_sign.jpg",
+                image: "images\temporary_sign.jpg",
                 source: "Test 1, Question 16",
                 difficulty: "easy"
             },
@@ -250,7 +250,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 0,
                 category: ["road_signs"],
-                image: "images/T1Q17.jpg",
+                image: "images\T1Q17.jpg",
                 source: "Test 1, Question 17",
                 difficulty: "medium"
             },
@@ -278,7 +278,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["road_signs"],
-                image: "images/T1Q19.jpg",
+                image: "images\T1Q19.jpg",
                 source: "Test 1, Question 19",
                 difficulty: "easy"
             },
@@ -306,7 +306,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 1,
                 category: ["road_markings"],
-                image: "images/T1Q21.jpg",
+                image: "images\T1Q21.jpg",
                 source: "Test 1, Question 21",
                 difficulty: "easy"
             },
@@ -320,7 +320,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["road_signs"],
-                image: "images/T1Q11_22_64.jpg",
+                image: "images\T1Q11_22_64.jpg",
                 source: "Test 1, Question 10",
                 difficulty: "easy"
             },
@@ -348,7 +348,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 1,
                 category: ["road_signs"],
-                image: "images/T1Q24.jpg",
+                image: "images\T1Q24.jpg",
                 source: "Test 1, Question 24",
                 difficulty: "easy"
             },
@@ -362,7 +362,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["vehicle_controls"],
-                image: "images/T1Q11_22_64.jpg",
+                image: "images\T1Q11_22_64.jpg",
                 source: "Test 1, Question 25",
                 difficulty: "easy"
             },
@@ -390,7 +390,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 1,
                 category: ["road_markings", "rules_of_the_road"],
-                image: "images/T1Q27.jpg",
+                image: "images\T1Q27.jpg",
                 source: "Test 1, Question 27",
                 difficulty: "hard"
                 
@@ -419,7 +419,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["road_markings"],
-                image: "images/T1Q29.jpg",
+                image: "images\T1Q29.jpg",
                 source: "Test 1, Question 29",
                 difficulty: "easy"
             },
@@ -447,7 +447,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["heavy_vehicle_specific"],
-                image: "images/T1Q31.jpg",
+                image: "images\T1Q31.jpg",
                 source: "Test 1, Question 28",
                 difficulty: "hard"
             },
@@ -475,7 +475,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 0,
                 category: ["rules_of_the_road", "safety"],
-                image: "images/T3Q29.jpg",
+                image: "images\T3Q29.jpg",
                 source: "Test 1, Question 30",
                 difficulty: "easy"
             },
@@ -503,7 +503,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 1,
                 category: ["rules_of_the_road", "safety"],
-                image: "images/T135.jpg",
+                image: "images\T135.jpg",
                 source: "Test 1, Question 30",
                 difficulty: "easy"
             },
@@ -531,7 +531,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2, 
                 category: ["vehicle_controls"],
-                image: "images/T1Q11_22_64.jpg",
+                image: "images\T1Q11_22_64.jpg",
                 source: "Test 1, Question 37",
                 difficulty: "medium"
             },
@@ -545,7 +545,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 0,
                 category: ["road_markings", "road_signs"],
-                image: "images/T1Q38.jpg",
+                image: "images\T1Q38.jpg",
                 source: "Test 1, Question 38",
                 difficulty: "medium"
             },
@@ -574,7 +574,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 0,
                 category: ["road_signs"],
-                image: "images/T1Q40.jpg",
+                image: "images\T1Q40.jpg",
                 source: "Test 1, Question 40",
                 difficulty: "easy"
             },
@@ -602,7 +602,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 1,
                 category: ["road_markings"],
-                image: "images/T1Q42.jpg",
+                image: "images\T1Q42.jpg",
                 source: "Test 1, Question 42",
                 difficulty: "medium"
             },
@@ -630,7 +630,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 1,
                 category: ["road_markings"],
-                image: "images/T1Q44.jpg",
+                image: "images\T1Q44.jpg",
                 source: "Test 1, Question 44",
                 difficulty: "easy"
             },
@@ -659,7 +659,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 1,
                 category: ["road_signs"],
-                image: "images/T1Q46.jpg",
+                image: "images\T1Q46.jpg",
                 source: "Test 1, Question 46",
                 difficulty: "easy"
             },
@@ -673,7 +673,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["vehicle_controls"],
-                image: "images/T1Q11_22_64.jpg",
+                image: "images\T1Q11_22_64.jpg",
                 source: "Test 1, Question 47",
                 difficulty: "easy"
             },
@@ -701,7 +701,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 1,
                 category: ["road_signs"],
-                image: "images/T1Q49.jpg",
+                image: "images\T1Q49.jpg",
                 source: "Test 1, Question 49",
                 difficulty: "medium"
             },
@@ -729,7 +729,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 1,
                 category: ["road_signs"],
-                image: "images/T1Q51.jpg",
+                image: "images\T1Q51.jpg",
                 source: "Test 1, Question 51",
                 difficulty: "medium"
             },
@@ -743,7 +743,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 1,
                 category: ["vehicle_controls", "safety"],
-                image: "images/T1Q11_22_64.jpg",
+                image: "images\T1Q11_22_64.jpg",
                 source: "Test 1, Question 52",
                 difficulty: "medium"
             },
@@ -757,7 +757,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 0,
                 category: ["road_signs"],
-                image: "images/T1Q53.jpg",
+                image: "images\T1Q53.jpg",
                 source: "Test 1, Question 53",
                 difficulty: "easy"
             },
@@ -785,7 +785,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 1,
                 category: ["road_signs"],
-                image: "images/T1Q55.jpg",
+                image: "images\T1Q55.jpg",
                 source: "Test 1, Question 55",
                 difficulty: "medium"
             },
@@ -813,7 +813,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["road_signs"],
-                image: "images/T1Q57.jpg",
+                image: "images\T1Q57.jpg",
                 source: "Test 1, Question 57",
                 difficulty: "medium"
             },
@@ -841,7 +841,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["vehicle_controls", "safety"],
-                image: "images/T1Q11_22_64.jpg",
+                image: "images\T1Q11_22_64.jpg",
                 source: "Test 1, Question 59",
                 difficulty: "medium",
             },
@@ -855,7 +855,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 0,
                 category: ["road_signs"],
-                image: "images/T1Q60.jpg",
+                image: "images\T1Q60.jpg",
                 source: "Test 1, Question 60",
                 difficulty: "easy"
             },
@@ -883,7 +883,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["road_signs", "general"],
-                image: "images/T1Q62.jpg",
+                image: "images\T1Q62.jpg",
                 source: "Test 1, Question 62",
                 difficulty: "easy"
             },
@@ -911,7 +911,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["vehicle_controls"],
-                image: "images/T1Q11_22_64.jpg",
+                image: "images\T1Q11_22_64.jpg",
                 source: "Test 1, Question 64",
                 difficulty: "hard"
             }
@@ -946,7 +946,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 1,
                 category: ["road_signs"],
-                image: "images/T1Q4.jpg",
+                image: "images\T1Q4.jpg",
                 source: "Test 2, Question 2",
                 difficulty: "medium"
             },
@@ -960,7 +960,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 1,
                 category: ["road_signs"],
-                image: "images/T2Q3.jpg",
+                image: "images\T2Q3.jpg",
                 source: "Test 2, Question 3",
                 difficulty: "easy"
             },
@@ -974,7 +974,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["road_signs", "heavy_vehicle_specific"],
-                image: "images/T2Q4.jpg",
+                image: "images\T2Q4.jpg",
                 source: "Test 2, Question 4",
                 difficulty: "hard"
             },
@@ -1030,7 +1030,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["road_signs"],
-                image: "images/T2Q8.jpg",
+                image: "images\T2Q8.jpg",
                 source: "Test 2, Question 8",
                 difficulty: "medium"
             },
@@ -1072,7 +1072,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["road_signs"],
-                image: "images/T2Q11.jpg",
+                image: "images\T2Q11.jpg",
                 source: "Test 2, Question 11",
                 difficulty: "easy"
             },
@@ -1086,7 +1086,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 0,
                 category: ["road_signs"],
-                image: "images/T2Q12.jpg",
+                image: "images\T2Q12.jpg",
                 source: "Test 2, Question 12",
                 difficulty: "medium"
             },
@@ -1100,7 +1100,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["road_signs"],
-                image: "images/T1Q24.jpg",
+                image: "images\T1Q24.jpg",
                 source: "Test 2, Question 13",
                 difficulty: "easy"
             },
@@ -1128,7 +1128,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 0,
                 category: ["vehicle_controls", "safety"],
-                image: "images/T1Q11_22_64.jpg",
+                image: "images\T1Q11_22_64.jpg",
                 source: "Test 2, Question 15",
                 difficulty: "medium",
                 
@@ -1172,7 +1172,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 1,
                 category: ["road_markings"],
-                image: "images/T2Q18.jpg",
+                image: "images\T2Q18.jpg",
                 source: "Test 2, Question 18",
                 difficulty: "medium"
             },
@@ -1200,7 +1200,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 0,
                 category: ["road_signs"],
-                image: "images/T2Q20.jpg",
+                image: "images\T2Q20.jpg",
                 source: "Test 2, Question 20",
                 difficulty: "easy"
             },
@@ -1326,7 +1326,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 0,
                 category: ["road_signs"],
-                image: "images/T2Q29.jpg",
+                image: "images\T2Q29.jpg",
                 source: "Test 2, Question 29",
                 difficulty: "easy"
             },
@@ -1354,7 +1354,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 1,
                 category: ["road_signs", "safety"],
-                image: "images/T2Q31.jpg",
+                image: "images\T2Q31.jpg",
                 source: "Test 2, Question 31",
                 difficulty: "easy"
             },
@@ -1368,7 +1368,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 0,
                 category: ["vehicle_controls"],
-                image: "images/T1Q11_22_64.jpg",
+                image: "images\T1Q11_22_64.jpg",
                 source: "Test 2, Question 32",
                 difficulty: "easy"
             },
@@ -1382,7 +1382,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["road_signs"],
-                image: "images/T1Q46.jpg",
+                image: "images\T1Q46.jpg",
                 source: "Test 2, Question 33",
                 difficulty: "easy"
             },
@@ -1396,7 +1396,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["road_signs", "heavy_vehicle_specific"],
-                image: "images/T2Q34.jpg",
+                image: "images\T2Q34.jpg",
                 source: "Test 2, Question 34",
                 difficulty: "medium"
             },
@@ -1410,7 +1410,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["vehicle_controls"],
-                image: "images/T1Q11_22_64.jpg",
+                image: "images\T1Q11_22_64.jpg",
                 source: "Test 2, Question 35",
                 difficulty: "medium"
             },
@@ -1424,7 +1424,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["vehicle_controls"],
-                image: "images/T1Q11_22_64.jpg",
+                image: "images\T1Q11_22_64.jpg",
                 source: "Test 2, Question 36",
                 difficulty: "hard"
             },
@@ -1452,7 +1452,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 1,
                 category: ["road_signs"],
-                image: "images/T2Q38.jpg",
+                image: "images\T2Q38.jpg",
                 source: "Test 2, Question 38",
                 difficulty: "easy"
             },
@@ -1466,7 +1466,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 1,
                 category: ["road_markings"],
-                image: "images/T2Q39.jpg",
+                image: "images\T2Q39.jpg",
                 source: "Test 2, Question 39",
                 difficulty: "medium"
             },
@@ -1494,7 +1494,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 0,
                 category: ["road_markings", "road_signs"],
-                image: "images/T1Q38.jpg",
+                image: "images\T1Q38.jpg",
                 source: "Test 2, Question 41",
                 difficulty: "medium"
             },
@@ -1508,7 +1508,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["road_signs"],
-                image: "images/T2Q42.jpg",
+                image: "images\T2Q42.jpg",
                 source: "Test 2, Question 42",
                 difficulty: "medium"
             },
@@ -1536,7 +1536,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["road_signs"],
-                image: "images/T1Q57.jpg",
+                image: "images\T1Q57.jpg",
                 source: "Test 2, Question 44",
                 difficulty: "medium"
             },
@@ -1578,7 +1578,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["road_signs"],
-                image: "images/T2Q47.jpg",
+                image: "images\T2Q47.jpg",
                 source: "Test 2, Question 47",
                 difficulty: "easy"
             },
@@ -1592,7 +1592,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["road_signs", "general"],
-                image: "images/T2Q48.jpg",
+                image: "images\T2Q48.jpg",
                 source: "Test 2, Question 48",
                 difficulty: "easy"
             },
@@ -1620,7 +1620,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 1,
                 category: ["road_signs"],
-                image: "images/T2Q50.jpg",
+                image: "images\T2Q50.jpg",
                 source: "Test 2, Question 50",
                 difficulty: "medium"
             },
@@ -1634,7 +1634,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 1,
                 category: ["road_signs"],
-                image: "images/T1Q60.jpg",
+                image: "images\T1Q60.jpg",
                 source: "Test 2, Question 51",
                 difficulty: "easy"
             },
@@ -1648,7 +1648,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["road_markings"],
-                image: "images/T2Q52.jpg",
+                image: "images\T2Q52.jpg",
                 source: "Test 2, Question 52",
                 difficulty: "medium"
             },
@@ -1662,7 +1662,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 0,
                 category: ["road_markings"],
-                image: "images/T2Q53.jpg",
+                image: "images\T2Q53.jpg",
                 source: "Test 2, Question 53",
                 difficulty: "medium"
             },
@@ -1690,7 +1690,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 0,
                 category: ["vehicle_controls"],
-                image: "images/T1Q11_22_64.jpg",
+                image: "images\T1Q11_22_64.jpg",
                 source: "Test 2, Question 55",
                 difficulty: "easy"
             },
@@ -1704,7 +1704,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 1,
                 category: ["vehicle_controls"],
-                image: "images/T1Q11_22_64.jpg",
+                image: "images\T1Q11_22_64.jpg",
                 source: "Test 2, Question 56",
                 difficulty: "easy"
             },
@@ -1747,7 +1747,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 1,
                 category: ["traffic_signals"],
-                image: "images/T2Q59.jpg",
+                image: "images\T2Q59.jpg",
                 source: "Test 2, Question 59",
                 difficulty: "medium"
             },
@@ -1761,7 +1761,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["road_signs"],
-                image: "images/T2Q60.jpg",
+                image: "images\T2Q60.jpg",
                 source: "Test 2, Question 60",
                 difficulty: "easy"
             },
@@ -1789,7 +1789,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 0, 
                 category: ["road_signs"],
-                image: "images/T1Q10.jpg",
+                image: "images\T1Q10.jpg",
                 source: "Test 2, Question 62",
                 difficulty: "easy"
             },
@@ -1803,7 +1803,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 1,
                 category: ["road_signs"],
-                image: "images/T2Q63.jpg",
+                image: "images\T2Q63.jpg",
                 source: "Test 2, Question 63",
                 difficulty: "medium"
             },
@@ -1818,7 +1818,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["rules_of_the_road"],
-                image: "images/no_stopping_area.jpg",
+                image: "images\no_stopping_area.jpg",
                 source: "Test 2, Question 64",
                 difficulty: "easy"
             }
@@ -1867,7 +1867,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["road_signs", "pedestrians"],
-                image: "images/T3Q3.jpg",
+                image: "images\T3Q3.jpg",
                 source: "Test 3, Question 3",
                 difficulty: "easy"
             },
@@ -1881,7 +1881,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 1,
                 category: ["road_markings"],
-                image: "images/T3Q4.jpg",
+                image: "images\T3Q4.jpg",
                 source: "Test 3, Question 4",
                 difficulty: "medium"
             },
@@ -1923,7 +1923,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 1,
                 category: ["road_signs"],
-                image: "images/T3Q7.jpg",
+                image: "images\T3Q7.jpg",
                 source: "Test 3, Question 7",
                 difficulty: "easy"
             },
@@ -1937,7 +1937,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["road_signs"],
-                image: "images/T3Q8.jpg",
+                image: "images\T3Q8.jpg",
                 source: "Test 3, Question 8",
                 difficulty: "medium"
             },
@@ -1951,7 +1951,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 1,
                 category: ["road_markings"],
-                image: "images/T2Q18.jpg",
+                image: "images\T2Q18.jpg",
                 source: "Test 3, Question 9",
                 difficulty: "medium"
             },
@@ -1979,7 +1979,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["road_markings"],
-                image: "images/T3Q11.jpg",
+                image: "images\T3Q11.jpg",
                 source: "Test 3, Question 11",
                 difficulty: "medium"
             },
@@ -1993,7 +1993,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 1,
                 category: ["road_signs"],
-                image: "images/T1Q4.jpg",
+                image: "images\T1Q4.jpg",
                 source: "Test 3, Question 12",
                 difficulty: "medium"
             },
@@ -2021,7 +2021,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 1,
                 category: ["vehicle_controls", "safety"],
-                image: "images/T1Q11_22_64.jpg",
+                image: "images\T1Q11_22_64.jpg",
                 source: "Test 3, Question 14",
                 difficulty: "medium",
             },
@@ -2049,7 +2049,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["road_signs", "general"],
-                image: "images/T2Q48.jpg",
+                image: "images\T2Q48.jpg",
                 source: "Test 3, Question 16",
                 difficulty: "easy"
             },
@@ -2091,7 +2091,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 1,
                 category: ["road_signs"],
-                image: "images/T3Q19.jpg",
+                image: "images\T3Q19.jpg",
                 source: "Test 3, Question 19",
                 difficulty: "easy"
             },
@@ -2105,7 +2105,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["traffic_signals", "road_signs"],
-                image: "images/T2Q59.jpg",
+                image: "images\T2Q59.jpg",
                 source: "Test 3, Question 20",
                 difficulty: "easy"
             },
@@ -2147,7 +2147,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 1,
                 category: ["road_signs"],
-                image: "images/T3Q23.jpg",
+                image: "images\T3Q23.jpg",
                 source: "Test 3, Question 23",
                 difficulty: "easy"
             },
@@ -2161,7 +2161,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 0,
                 category: ["road_signs"],
-                image: "images/T3Q24.jpg",
+                image: "images\T3Q24.jpg",
                 source: "Test 3, Question 24",
                 difficulty: "medium"
             },
@@ -2203,7 +2203,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 0,
                 category: ["road_signs"],
-                image: "images/T3Q27.jpg",
+                image: "images\T3Q27.jpg",
                 source: "Test 3, Question 27",
                 difficulty: "medium"
             },
@@ -2217,7 +2217,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 0, 
                 category: ["road_signs"],
-                image: "images/T3Q28.jpg",
+                image: "images\T3Q28.jpg",
                 source: "Test 3, Question 28",
                 difficulty: "medium",
                 
@@ -2232,7 +2232,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["road_markings"],
-                image: "images/T3Q29.jpg",
+                image: "images\T3Q29.jpg",
                 source: "Test 3, Question 29",
                 difficulty: "hard"
             },
@@ -2246,7 +2246,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 0,
                 category: ["vehicle_controls"],
-                image: "images/T1Q11_22_64.jpg",
+                image: "images\T1Q11_22_64.jpg",
                 source: "Test 3, Question 30",
                 difficulty: "easy"
             },
@@ -2260,7 +2260,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 0,
                 category: ["vehicle_controls"],
-                image: "images/T1Q11_22_64.jpg",
+                image: "images\T1Q11_22_64.jpg",
                 source: "Test 3, Question 31",
                 difficulty: "easy"
             },
@@ -2274,7 +2274,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 1,
                 category: ["road_signs", "heavy_vehicle_specific"],
-                image: "images/T3Q32.jpg",
+                image: "images\T3Q32.jpg",
                 source: "Test 3, Question 32",
                 difficulty: "medium"
             },
@@ -2288,7 +2288,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 0,
                 category: ["road_signs"],
-                image: "images/T3Q33.jpg",
+                image: "images\T3Q33.jpg",
                 source: "Test 3, Question 33",
                 difficulty: "easy"
             },
@@ -2344,7 +2344,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 1,
                 category: ["road_signs"],
-                image: "images/T2Q3.jpg",
+                image: "images\T2Q3.jpg",
                 source: "Test 3, Question 37",
                 difficulty: "easy"
             },
@@ -2358,7 +2358,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["road_signs"],
-                image: "images/T3Q38.jpg",
+                image: "images\T3Q38.jpg",
                 source: "Test 3, Question 38",
                 difficulty: "easy"
             },
@@ -2372,7 +2372,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["road_signs"],
-                image: "images/T3Q39.jpg",
+                image: "images\T3Q39.jpg",
                 source: "Test 3, Question 39",
                 difficulty: "easy"
             },
@@ -2414,7 +2414,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["vehicle_controls"],
-                image: "images/T1Q11_22_64.jpg",
+                image: "images\T1Q11_22_64.jpg",
                 source: "Test 3, Question 42",
                 difficulty: "medium"
             },
@@ -2428,7 +2428,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["vehicle_controls"],
-                image: "images/T1Q11_22_64.jpg",
+                image: "images\T1Q11_22_64.jpg",
                 source: "Test 3, Question 43",
                 difficulty: "hard"
             },
@@ -2484,7 +2484,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["road_signs"],
-                image: "images/T3Q47.jpg",
+                image: "images\T3Q47.jpg",
                 source: "Test 3, Question 47",
                 difficulty: "easy"
             },
@@ -2498,7 +2498,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["road_signs"],
-                image: "images/T1Q6.jpg",
+                image: "images\T1Q6.jpg",
                 source: "Test 3, Question 48",
                 difficulty: "medium"
             },
@@ -2512,7 +2512,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 0,
                 category: ["road_signs"],
-                image: "images/T3Q49.jpg",
+                image: "images\T3Q49.jpg",
                 source: "Test 3, Question 49",
                 difficulty: "medium"
             },
@@ -2540,7 +2540,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["vehicle_controls"],
-                image: "images/T1Q11_22_64.jpg",
+                image: "images\T1Q11_22_64.jpg",
                 source: "Test 3, Question 51",
                 difficulty: "easy"
             },
@@ -2554,7 +2554,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["vehicle_controls"],
-                image: "images/T1Q11_22_64.jpg",
+                image: "images\T1Q11_22_64.jpg",
                 source: "Test 3, Question 52",
                 difficulty: "easy"
             },
@@ -2568,7 +2568,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 1,
                 category: ["road_signs"],
-                image: "images/T1Q24.jpg",
+                image: "images\T1Q24.jpg",
                 source: "Test 3, Question 53",
                 difficulty: "easy"
             },
@@ -2582,7 +2582,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["road_signs"],
-                image: "images/T3Q54.jpg",
+                image: "images\T3Q54.jpg",
                 source: "Test 3, Question 54",
                 difficulty: "medium"
             },
@@ -2638,7 +2638,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 0,
                 category: ["road_markings"],
-                image: "images/T3Q58.jpg",
+                image: "images\T3Q58.jpg",
                 source: "Test 3, Question 58",
                 difficulty: "hard"
             },
@@ -2652,7 +2652,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 0,
                 category: ["road_signs"],
-                image: "images/T3Q59.jpg",
+                image: "images\T3Q59.jpg",
                 source: "Test 3, Question 59",
                 difficulty: "medium"
             },
@@ -2680,7 +2680,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["road_signs"],
-                image: "images/T3Q61.jpg",
+                image: "images\T3Q61.jpg",
                 source: "Test 3, Question 61",
                 difficulty: "hard"
             },
