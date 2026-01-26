@@ -40,7 +40,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 0,
                 category: ["rules_of_the_road"],
-                image: "images\\T1Q2.JPG",
+                image: "images\T1Q2.JPG",
                 source: "Test 1, Question 2",
                 difficulty: "easy"
             },
