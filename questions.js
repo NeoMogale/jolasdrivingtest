@@ -40,7 +40,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 0,
                 category: ["rules_of_the_road"],
-                image: "images/T1Q2.jpg", // FIXED: Changed to lowercase .jpg
+                image: "images/T1Q2.JPG", // FIXED: Changed to lowercase .jpg
                 source: "Test 1, Question 2",
                 difficulty: "easy"
             },
@@ -68,7 +68,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 1,
                 category: ["road_signs"],
-                image: "images/T1Q4.jpg", // FIXED: Changed to lowercase .jpg
+                image: "images/T1Q4.JPG", // FIXED: Changed to lowercase .jpg
                 source: "Test 1, Demo Question 4",
                 difficulty: "easy"
             },
@@ -908,7 +908,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["vehicle_controls"],
-                image: "images/T1Q11_22_64.jpg", // FIXED: Added slash
+                image: "images/T1Q11_22_64.JPG", // FIXED: Added slash
                 source: "Test 1, Question 64",
                 difficulty: "hard"
             }
