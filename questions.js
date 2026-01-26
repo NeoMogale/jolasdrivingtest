@@ -68,7 +68,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 1,
                 category: ["road_signs"],
-                image: "images\T1Q4.jpg",
+                image: "images\T1Q4.JPG",
                 source: "Test 1, Demo Question 4",
                 difficulty: "easy"
             },
