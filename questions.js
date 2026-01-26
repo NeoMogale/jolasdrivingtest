@@ -96,7 +96,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["road_signs", "heavy_vehicle_specific"],
-                image: "images/T1Q6.jpg", // FIXED: Added slash
+                image: "images/T1Q6.JPG", // FIXED: Added slash
                 source: "Test 1, Question 2",
                 difficulty: "medium"
             },
@@ -124,7 +124,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 1,
                 category: ["road_signs"],
-                image: "images/T1Q8.jpg", // FIXED: Added slash
+                image: "images/T1Q8.JPG", // FIXED: Added slash
                 source: "Test 1, Question 4",
                 difficulty: "medium"
             },
@@ -152,7 +152,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 2,
                 category: ["road_signs"],
-                image: "images/T1Q10.jpg", // FIXED: Added slash
+                image: "images/T1Q10.JPG", // FIXED: Added slash
                 source: "Test 1, Question 6",
                 difficulty: "medium"
             },
