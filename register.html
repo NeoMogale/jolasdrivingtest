@@ -67,20 +67,21 @@
                             <i class="fas fa-phone"></i> Phone Number *
                         </label>
                         <div class="phone-input">
-                            <div class="country-code">+27</div>
-                            <input 
-                                type="tel" 
-                                id="phone" 
-                                name="phone" 
-                                placeholder="Enter your 9-digit number"
-                                pattern="[0-9]{9}"
-                                maxlength="9"
-                                required
-                            >
-                        </div>
+    <input 
+        type="tel" 
+        id="phone" 
+        name="phone" 
+        placeholder="Enter your 10-digit phone number (starting with 0)"
+        pattern="0[0-9]{9}"
+        maxlength="10"
+        required
+    >
+</div>
+
                         <div class="input-hint">
                             <i class="fas fa-info-circle"></i>
-                            <span>Enter your 9-digit number (without the +27). Used for password recovery via SMS.</span>
+                            <span>Enter your 10-digit phone number starting with 0 (e.g. 0821234567).</span>
+
                         </div>
                     </div>
 
@@ -287,15 +288,14 @@ and <a href="privacy.html" class="privacy-link" onclick="saveFormData()">Privacy
         confirmInput.addEventListener('input', checkPasswordMatch);
 
         // Phone number formatting
-        document.getElementById('phone').addEventListener('input', function(e) {
-            // Remove non-numeric characters
-            this.value = this.value.replace(/\D/g, '');
-            
-            // Limit to 9 digits
-            if (this.value.length > 9) {
-                this.value = this.value.substring(0, 9);
-            }
-        });
+        document.getElementById('phone').addEventListener('input', function () {
+    this.value = this.value.replace(/\D/g, '');
+
+    if (this.value.length > 10) {
+        this.value = this.value.substring(0, 10);
+    }
+});
+
 
         // Form submission
         document.getElementById('register-form').addEventListener('submit', function(e) {
@@ -324,10 +324,11 @@ and <a href="privacy.html" class="privacy-link" onclick="saveFormData()">Privacy
             }
             
             // Check phone
-            else if (!phone || phone.length !== 9) {
-                isValid = false;
-                errorMessage = 'Please enter a valid 9-digit phone number';
-            }
+            else if (!phone || phone.length !== 10 || !phone.startsWith('0')) {
+    isValid = false;
+    errorMessage = 'Please enter a valid 10-digit phone number starting with 0';
+}
+
             
             // Check password requirements
             else if (!validatePassword(password)) {
@@ -389,7 +390,7 @@ setTimeout(() => {
         displayName: `${firstName} ${lastName}`, // Store the display name
         normalizedUsername: normalizedUsername, // Store the normalized version
         password: password,
-        phone: '+27' + phone,
+        phone: phone,
         created: new Date().toISOString(),
         progress: {
             test1: { completed: false, score: 0, date: null, time_taken: 0, answers: {} },
