@@ -94,7 +94,7 @@ const drivingQuestions = {
                     "The minimum speed limit in the right hand lane is permanently 80km per hour.",
                     "The minimum speed limit in the right hand lane is temporarily 80km per hour."
                 ],
-                correctAnswer: 2,
+                correctAnswer: 0,
                 category: ["road_signs", "heavy_vehicle_specific"],
                 image: "images/T1Q6.JPG", // FIXED: Added slash
                 source: "Test 1, Question 2",
@@ -332,7 +332,7 @@ const drivingQuestions = {
                     "A heavy vehicle may be fitted with a spot lamp to warn others of road works.",
                     "A heavy motor vehicle may be fitted with a spot lamp to add an extra beam."
                 ],
-                correctAnswer: 0,
+                correctAnswer: 1,
                 category: ["heavy_vehicle_specific", "rules_of_the_road"],
                 image: "images/spot_lamp_diagram.jpg",
                 source: "Test 1, Question 23",
@@ -472,7 +472,7 @@ const drivingQuestions = {
                     "No overtaking is allowed",
                     "The road will split"
                 ],
-                correctAnswer: 0,
+                correctAnswer: 1,
                 category: ["rules_of_the_road", "safety"],
                 image: "images/T3Q29.JPG", // FIXED: Added slash
                 source: "Test 1, Question 30",
@@ -1053,7 +1053,7 @@ const drivingQuestions = {
                     "A heavy vehicle may be fitted with a spot lamp to warn others of road works.",
                     "A heavy motor vehicle may be fitted with a spot lamp to add an extra beam."
                 ],
-                correctAnswer: 0,
+                correctAnswer: 1,
                 category: ["heavy_vehicle_specific", "rules_of_the_road"],
                 image: "images/spot_lamp_diagram.jpg",
                 source: "Test 2, Question 10",
@@ -1109,7 +1109,7 @@ const drivingQuestions = {
                     "A driver may encroach or drive on the right-hand of the roadway if the car in front of is driving slowly.",
                     "A driver may drive on the right side provided there is no traffic."
                 ],
-                correctAnswer: 0,
+                correctAnswer: 1,
                 category: ["rules_of_the_road"],
                 image: "images/roadway_position.jpg",
                 source: "Test 2, Question 14",
@@ -1433,7 +1433,7 @@ const drivingQuestions = {
                     "A vehicle may not be parked in the roadway unless in a parking area",
                     "Not more than 1 m from the edge of the roadway."
                 ],
-                correctAnswer: 2,
+                correctAnswer: 1,
                 category: ["rules_of_the_road"],
                 image: "images/parking_distance.jpg",
                 source: "Test 2, Question 37",
@@ -1503,7 +1503,7 @@ const drivingQuestions = {
                     "The minimum speed limit in the right hand lane is permanently 80km per hour.",
                     "The minimum speed limit in the right hand lane is temporarily 80km per hour."
                 ],
-                correctAnswer: 2,
+                correctAnswer: 0,
                 category: ["road_signs"],
                 image: "images\T2Q42.jpg",
                 source: "Test 2, Question 42",
@@ -2227,7 +2227,7 @@ const drivingQuestions = {
                     "The right lane is one-way",
                     "The right lane is a reversible lane."
                 ],
-                correctAnswer: 2,
+                correctAnswer: 1,
                 category: ["road_markings"],
                 image: "images/T3Q29.JPG",
                 source: "Test 3, Question 29",
@@ -2493,7 +2493,7 @@ const drivingQuestions = {
                     "The minimum speed limit in the right hand lane is permanently 80km per hour.",
                     "The minimum speed limit in the right hand lane is temporarily 80km per hour."
                 ],
-                correctAnswer: 2,
+                correctAnswer: 0,
                 category: ["road_signs"],
                 image: "images/T1Q6.JPG",
                 source: "Test 3, Question 48",
@@ -2703,7 +2703,7 @@ const drivingQuestions = {
                     "A driver may encroach or drive on the right-hand of the roadway if the car in front of is driving slowly.",
                     "A driver may drive on the right side provided there is no traffic."
                 ],
-                correctAnswer: 0,
+                correctAnswer: 1,
                 category: ["rules_of_the_road"],
                 image: "images/roadway_position.jpg",
                 source: "Test 3, Question 63",
