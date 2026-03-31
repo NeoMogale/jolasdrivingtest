@@ -1223,7 +1223,7 @@ const drivingQuestions = {
                     "Only (i) is correct",
                     "Only (i) and (iii) are correct"
                 ],
-                correctAnswer: 2,
+                correctAnswer: 1,
                 category: ["rules_of_the_road", "learner_driver"],
                 image: "images/learner_license_restrictions.jpg",
                 source: "Test 2, Question 22",
@@ -1629,7 +1629,7 @@ const drivingQuestions = {
                     "Are obstructions in the road for km.",
                     "Are road works within 1 km."
                 ],
-                correctAnswer: 1,
+                correctAnswer: 0,
                 category: ["road_signs"],
                 image: "images/T1Q60.JPG",
                 source: "Test 2, Question 51",
@@ -1643,7 +1643,7 @@ const drivingQuestions = {
                     "Lanes are reducing from the right",
                     "The vehicle in the right hand lane has right of way."
                 ],
-                correctAnswer: 2,
+                correctAnswer: 1,
                 category: ["road_markings"],
                 image: "images/T2Q52.JPG",
                 source: "Test 2, Question 52",
@@ -1784,7 +1784,7 @@ const drivingQuestions = {
                     "Keep in the left lane only",
                     "Pass to the left of the obstacle on which the sign has been displayed"
                 ],
-                correctAnswer: 0, 
+                correctAnswer: 1, 
                 category: ["road_signs"],
                 image: "images/T1Q10.JPG",
                 source: "Test 2, Question 62",
