@@ -1890,7 +1890,7 @@ const drivingQuestions = {
                     "Shall be fitted with yellow reflective material to the sides and the rear of the vehicle.",
                     "Are not required to fit yellow reflective to the vehicle."
                 ],
-                correctAnswer: 2, // UNSURE 
+                correctAnswer: 1, // UNSURE 
                 category: ["heavy_vehicle_specific"],
                 image: "images/reflective_material_diagram.jpg",
                 source: "Test 3, Question 5",
@@ -2227,7 +2227,7 @@ const drivingQuestions = {
                     "The right lane is one-way",
                     "The right lane is a reversible lane."
                 ],
-                correctAnswer: 1,
+                correctAnswer: 0,
                 category: ["road_markings"],
                 image: "images/T3Q29.JPG",
                 source: "Test 3, Question 29",
@@ -2395,7 +2395,7 @@ const drivingQuestions = {
                     "Only (i) is correct",
                     "Only (i) and (iii) are correct"
                 ],
-                correctAnswer: 2,
+                correctAnswer: 1,
                 category: ["rules_of_the_road", "learner_driver"],
                 image: "images/learner_license_restrictions.jpg",
                 source: "Test 3, Question 41",
@@ -2689,7 +2689,7 @@ const drivingQuestions = {
                     "After sunset and when parked more than 12m from a lighted street lamp",
                     "When driving in mist or fog."
                 ],
-                correctAnswer: 1,
+                correctAnswer: 0,
                 category: ["rules_of_the_road", "safety"],
                 image: "images/parking_lamps_requirement.jpg",
                 source: "Test 3, Question 62",
