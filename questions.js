@@ -402,7 +402,7 @@ const drivingQuestions = {
                     "Shall be fitted with yellow reflective material to the sides of the vehicle only.",
                     "Shall be fitted with yellow reflective material to the sides and the rear of the vehicle."
                 ],
-                correctAnswer: 0, //unsure 
+                correctAnswer: 2, //unsure 
                 category: ["heavy_vehicle_specific"],
                 image: "images/reflective_material_diagram.jpg",
                 source: "Test 1, Question 28",
@@ -1505,7 +1505,7 @@ const drivingQuestions = {
                 ],
                 correctAnswer: 0,
                 category: ["road_signs"],
-                image: "images\T2Q42.jpg",
+                image: "images/T1Q6.JPG",
                 source: "Test 2, Question 42",
                 difficulty: "medium"
             },
