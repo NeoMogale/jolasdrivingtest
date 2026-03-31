@@ -150,7 +150,7 @@ const drivingQuestions = {
                     "Must turn left",
                     "Must proceed to the left lane only"
                 ],
-                correctAnswer: 2,
+                correctAnswer: 1,
                 category: ["road_signs"],
                 image: "images/T1Q10.JPG", // FIXED: Added slash
                 source: "Test 1, Question 6",
